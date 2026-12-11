@@ -1,7 +1,8 @@
 import os, subprocess, sys, csv, statistics as st
-SIM = "/home/claude/hypatia/ns3-sat-sim/simulator"
-PY = "/root/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/bin/python3.10"
-RUNS = "/home/claude/mp/runs"
+HERE = os.path.dirname(os.path.abspath(__file__))
+SIM = os.path.join(os.path.dirname(HERE), "ns3-sat-sim", "simulator")
+PY = os.environ.get("WAF_PYTHON", "python3")      # waf needs Python <= 3.11
+RUNS = os.path.join(HERE, "runs")
 NET = "mp_merged"
 P1, P2 = "139-138", "382-383"           # outage links on path 1 / path 2
 S = 1_000_000_000
@@ -71,7 +72,7 @@ if __name__ == "__main__":
     for st0 in (5000, 5500, 6000, 7000):
         conds.append((f"ovl{st0}", [f"{P1}:{5*S}:{6*S}", f"{P2}:{st0*1_000_000}:{st0*1_000_000 + S}"]))
     only = sys.argv[1:] or None
-    out = open("/home/claude/mp/results.csv", "a")
+    out = open(os.path.join(HERE, "results.csv"), "a")
     for tag, outs in conds:
         if only and tag not in only: continue
         # ---- ping: true multipath (one sim) vs separate runs

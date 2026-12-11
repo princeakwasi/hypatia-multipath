@@ -1,4 +1,5 @@
 import subprocess, sys, time, threading, json, os, socket, statistics as st
+HERE = os.path.dirname(os.path.abspath(__file__))
 NS = lambda n, *c: ["ip", "netns", "exec", n, *c]
 # outage = the link drops everything in both directions (blackhole routes, so nothing else changes)
 LINK = {"p1": [("s139", "10.1.5.0/24", "10.1.2.2"), ("s138", "10.1.0.0/24", "10.1.2.1")],
@@ -35,7 +36,7 @@ for i in range(200):
 def udp(tag, dsts, outages):
     open("/tmp/r.py", "w").write(RECV); open("/tmp/s.py", "w").write(SEND)
     t0 = time.time() + 1.0; end = t0 + 21
-    out = f"/home/claude/nslab/{tag}.json"
+    out = os.path.join(HERE, f"{tag}.json")
     r = subprocess.Popen(NS("B", "python3", "/tmp/r.py", str(end), out))
     schedule(t0, outages)
     subprocess.run(NS("A", "python3", "/tmp/s.py", str(t0), ",".join(dsts)))
@@ -61,4 +62,4 @@ if __name__ == "__main__":
         o = [("p1", S, S + 1), ("p2", st0, st0 + 1)]
         b = udp(f"ovl_{st0}", ["10.1.5.2", "10.2.5.2"], o)
         rows.append(("ovl", st0, None, b[1], b[2])); print("overlap p2 start", st0, "| two-path lost", b[1], flush=True)
-    json.dump(rows, open("/home/claude/nslab/udp_results.json", "w"))
+    json.dump(rows, open(os.path.join(HERE, "udp_results.json"), "w"))

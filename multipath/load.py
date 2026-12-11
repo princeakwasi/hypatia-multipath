@@ -1,5 +1,5 @@
 # Load test: background UDP traffic from the same sender (644 -> 643, shares only the sender's ground uplink)
-import statistics as st, sys
+import statistics as st, sys, os
 from run_exp import run, udp_stats
 BG_DST = 643
 def stats(d, ids):
@@ -37,4 +37,4 @@ for bg in (0, 5, 9, 9.7, 9.9):
     one = [lat(s1, r1, 0, i) for i in range(n) if (0, i) in r1]
     row = (bg, one_lost, round(st.mean(one), 2), sep_lost, round(sep_mean, 2), round(sep_max, 2), sim_lost, round(sim_mean, 2), round(sim_max, 2))
     print(*row, sep="\t", flush=True); rows.append(row)
-open("/home/claude/mp/load_results.tsv", "w").write("bg_mbit\tone_lost\tone_mean_ms\tsep_lost\tsep_mean_ms\tsep_max_ms\tsim_lost\tsim_mean_ms\tsim_max_ms\n" + "\n".join("\t".join(map(str, r)) for r in rows) + "\n")
+open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "load_results.tsv"), "w").write("bg_mbit\tone_lost\tone_mean_ms\tsep_lost\tsep_mean_ms\tsep_max_ms\tsim_lost\tsim_mean_ms\tsim_max_ms\n" + "\n".join("\t".join(map(str, r)) for r in rows) + "\n")

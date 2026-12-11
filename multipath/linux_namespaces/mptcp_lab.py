@@ -1,4 +1,5 @@
-import subprocess, time, json, threading, sys
+import subprocess, time, json, threading, sys, os
+HERE = os.path.dirname(os.path.abspath(__file__))
 from lab import NS, schedule
 SRV = r'''
 import socket, sys, time, json
@@ -34,7 +35,7 @@ def setup_mptcp():
     subprocess.run(["ip", "-n", "B", "mptcp", "endpoint", "add", "10.2.5.2", "dev", "p2h5b", "signal"])
 def run(tag, proto, outages):
     open("/tmp/srv.py", "w").write(SRV); open("/tmp/cli.py", "w").write(CLI)
-    out = f"/home/claude/nslab/{tag}.json"
+    out = os.path.join(HERE, f"{tag}.json")
     srv = subprocess.Popen(NS("B", "python3", "/tmp/srv.py", out)); time.sleep(0.5)
     t0 = time.time() + 1.5
     schedule(t0, outages)

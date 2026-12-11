@@ -1,3 +1,6 @@
 .idea
 *.pyc
 dev_testing/
+multipath/runs/
+multipath/gen/
+multipath/linux_namespaces/*.json
