@@ -1,0 +1,4 @@
+tcp   outage 1s: delivered 200/200, max delay 1462 ms, median 0.32 ms, late(>50ms) 15, subflows via path2 seen: 0
+mptcp outage 1s: delivered 200/200, max delay 204 ms, median 0.34 ms, late(>50ms) 2, subflows via path2 seen: 2
+tcp   outage 2s: delivered 200/200, max delay 3147 ms, median 0.33 ms, late(>50ms) 31, subflows via path2 seen: 0
+mptcp outage 2s: delivered 200/200, max delay 201 ms, median 0.35 ms, late(>50ms) 2, subflows via path2 seen: 2

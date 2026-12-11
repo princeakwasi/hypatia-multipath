@@ -1,0 +1,10 @@
+len 0.1 one-path lost 1 | two-path lost 0 dups 199
+len 0.5 one-path lost 5 | two-path lost 0 dups 195
+len 1 one-path lost 10 | two-path lost 0 dups 190
+len 2 one-path lost 20 | two-path lost 0 dups 180
+len 5 one-path lost 50 | two-path lost 0 dups 150
+overlap p2 start 5.0 | two-path lost 10
+overlap p2 start 5.5 | two-path lost 5
+overlap p2 start 6.0 | two-path lost 0
+overlap p2 start 7.0 | two-path lost 0
+EXIT 0

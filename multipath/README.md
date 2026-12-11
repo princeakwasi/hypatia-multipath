@@ -20,3 +20,13 @@ How it works (no change to Hypatia's routing code):
 directions (one sim), utilization sum (one sim), loaded ISL directions (separate), utilization sum (separate),
 UDP packets, UDP lost path 1, UDP lost both, UDP one-way path1 ms, UDP one-way path2 ms, UDP first arrival ms,
 send gap between copies ms.
+
+## Load test (`load.py`, `load_results.tsv`)
+Background UDP traffic from the same sender (644 -> 643) shares only the sender's ground uplink (10 Mbit/s).
+Columns: background rate, lost/mean one-way delay with one path, two paths estimated from separate runs
+(lost, mean, max), two paths in one simulation (lost, mean, max).
+
+## Real Linux check (`linux_namespaces/`)
+The two paths rebuilt as Linux network namespaces (no satellite delay: this sandbox has no netem).
+`lab.py`: real UDP copies over both paths with planned outages. `mptcp_lab.py`: one TCP stream vs one MPTCP
+connection with a second subflow over path 2, 1 s and 2 s outage on path 1.
