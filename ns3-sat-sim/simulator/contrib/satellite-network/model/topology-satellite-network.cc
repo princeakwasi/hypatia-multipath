@@ -20,6 +20,11 @@
  */
 
 #include "topology-satellite-network.h"
+#include <cstdlib>
+#include <cstdio>
+#include <sstream>
+#include "ns3/error-model.h"
+#include "ns3/double.h"
 
 namespace ns3 {
 
@@ -293,6 +298,33 @@ namespace ns3 {
                 m_islFromTo.push_back(std::make_pair(sat0_id, sat1_id));
                 m_islNetDevices.Add(netDevices.Get(1));
                 m_islFromTo.push_back(std::make_pair(sat1_id, sat0_id));
+            }
+
+            // Planned ISL outages: env OUTAGES="a-b:start_ns:end_ns;c-d:start_ns:end_ns"
+            {
+                const char* env = std::getenv("OUTAGES");
+                if (env != nullptr) {
+                    std::string spec(env);
+                    std::stringstream all(spec);
+                    std::string item;
+                    while (std::getline(all, item, ';')) {
+                        if (item.empty()) continue;
+                        int32_t a, b; long long st, en;
+                        if (std::sscanf(item.c_str(), "%d-%d:%lld:%lld", &a, &b, &st, &en) != 4) continue;
+                        if ((a == sat0_id && b == sat1_id) || (a == sat1_id && b == sat0_id)) {
+                            for (int d = 0; d < 2; d++) {
+                                Ptr<RateErrorModel> em = CreateObject<RateErrorModel>();
+                                em->SetAttribute("ErrorRate", DoubleValue(1.0));
+                                em->SetAttribute("ErrorUnit", StringValue("ERROR_UNIT_PACKET"));
+                                em->Disable();
+                                netDevices.Get(d)->GetObject<PointToPointLaserNetDevice>()->SetReceiveErrorModel(em);
+                                Simulator::Schedule(NanoSeconds(st), &ErrorModel::Enable, em);
+                                Simulator::Schedule(NanoSeconds(en), &ErrorModel::Disable, em);
+                            }
+                            std::cout << "    >> OUTAGE on ISL " << sat0_id << "-" << sat1_id << " from " << st << " ns to " << en << " ns" << std::endl;
+                        }
+                    }
+                }
             }
 
             counter += 1;
